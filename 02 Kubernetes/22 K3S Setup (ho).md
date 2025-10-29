@@ -14,30 +14,56 @@ Please reset your LAB VM to the minimal setup and start with the exercise below:
 
 ## Prepare the OS
 ```bash
+# Update system
 dnf -y upgrade
-dnf -y install vim tar wget jq git bash-completion lsof
 
-sed -i  '/swap/d' /etc/fstab
+# Install essential tools
+dnf -y install vim tar wget jq git bash-completion lsof curl
+
+# Disable swap (required for Kubernetes)
+sed -i '/swap/d' /etc/fstab
 swapoff -a
 
+# Configure firewall
 dnf -y install firewalld
 systemctl enable firewalld --now
 firewall-cmd --permanent --zone=public --set-target=ACCEPT
 firewall-cmd --zone=public --add-masquerade --permanent
+
+# Open required ports for K3s
+firewall-cmd --permanent --add-port=6443/tcp  # Kubernetes API server
+firewall-cmd --permanent --add-port=10250/tcp # Kubelet API
+firewall-cmd --permanent --add-port=8472/udp  # Flannel VXLAN
 firewall-cmd --reload
+
+# Reboot to ensure all changes take effect
 reboot
 ```
 
 ## Install K3S
 ```bash
+# Install K3s with default settings
 curl -sfL https://get.k3s.io | sh
 
+# Check service status
 cat /etc/systemd/system/k3s.service
 systemctl status k3s
 
+# Set up kubectl for regular user (optional)
+mkdir -p ~/.kube
+sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
+sudo chown $(id -u):$(id -g) ~/.kube/config
+export KUBECONFIG=~/.kube/config
+
+# Verify installation
 kubectl get nodes
-# all pods in running state? fine!
+kubectl version --short
+
+# Check all pods are running
 kubectl get pods --all-namespaces
+
+# Wait for all system pods to be ready
+kubectl wait --for=condition=Ready pods --all --all-namespaces --timeout=300s
 ```
 
 ## Create Wildcard DNS for ingress routing

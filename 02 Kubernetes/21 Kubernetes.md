@@ -1,21 +1,27 @@
 
 
 # Kubernetes
-[Kubernetes cheat sheet](https://kubernetes.io/de/docs/reference/kubectl/cheatsheet/)
 
-Kubernetes is the current industry-standard in Container management.
-So all the Docker workload is moving into a Kubernetes Cluster ... sooner or later.
+[Kubernetes Documentation](https://kubernetes.io/docs/home/) | [Kubectl Cheat Sheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
 
-Kubernetes does orchestrate the whole container lifecycle:
-- Deployment
-- Configuration
-- Storage
-- Networking
-- Security
-- Lifecycle
+Kubernetes is the current industry-standard for container orchestration and management.
+Most containerized workloads are moving into Kubernetes clusters as organizations scale their applications.
 
-However, lets look into the minimal Kubernetes components to get an Idea of how it is organized.
-[read the docs](https://kubernetes.io/docs/concepts/overview/components/)
+## What Kubernetes Orchestrates
+
+Kubernetes manages the complete container lifecycle:
+- **Deployment**: Rolling updates, rollbacks, and scaling
+- **Configuration**: ConfigMaps, Secrets, and environment variables
+- **Storage**: Persistent volumes and storage classes
+- **Networking**: Service discovery, load balancing, and ingress
+- **Security**: RBAC, network policies, and pod security standards
+- **Lifecycle**: Health checks, resource limits, and auto-scaling
+
+## Kubernetes Architecture
+
+To understand how Kubernetes works, let's examine its core components:
+- [Official Components Documentation](https://kubernetes.io/docs/concepts/overview/components/)
+- [Kubernetes Concepts](https://kubernetes.io/docs/concepts/)
 
 ![enter image description here](https://raw.githubusercontent.com/joe-speedboat/workshop.container/main/images/components-of-kubernetes.svg)
 <!--stackedit_data:
