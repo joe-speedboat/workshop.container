@@ -1,12 +1,19 @@
 # Prerequisites
 
 ## Docker Node
-* Install a VM with your prefered hypervisor.
-	* OS: CentOS 8 (Alma, RHEL, CloudLinux or CentOS Stream may work as well)
-	* Memory: 4GB
-	* Disk: 20GB or more
+* Install a VM with your preferred hypervisor.
+	* OS: AlmaLinux 9, Rocky Linux 9, or RHEL 9 (CentOS Stream 9 may work as well)
+	* Memory: 4GB (8GB recommended for Kubernetes exercises)
+	* Disk: 30GB or more
+	* CPU: 2 cores minimum
 	* Networking (VM must be accessible by your Desktop OS)
 *** Make a Snapshot of your fresh installed VM, we will need it in course exercises***
+
+## Alternative: Container Runtime Options
+This workshop primarily uses Docker, but you can also use:
+* **Podman** - Daemonless container engine (Red Hat's preferred solution)
+* **containerd** - Industry-standard container runtime
+* **Docker Desktop** - For Windows/Mac development environments
 
 ## Dockerhub
 * https://hub.docker.com/

@@ -16,7 +16,7 @@ CE can run on Windows 10 and Mac, on Azure and AWS, as well as CentOS, Debian, F
 
 Docker EE, on the other hand, is a premium version of CE. Docker EE is an integrated, fully supported, and certified container platform that runs on Red Hat Enterprise Linux (RHEL), SUSE Linux Enterprise Server (SLES), Oracle Linux, Ubuntu, Windows Server 2016, as well as Azure and AWS.
 
-## Setup a Docker CE host on CentOS8 (ho)
+## Setup a Docker CE host on AlmaLinux/Rocky Linux 9 (ho)
 This user can be used later on to manage Docker, but will have no privileges to manage the underlying operating system.
 
 ### Configure Firewalling
@@ -29,13 +29,23 @@ firewall-cmd --reload
 ```
 
 ### Install Docker CE
-```
-yum -y install epel-release
-yum install -y yum-utils device-mapper-persistent-data lvm2
-yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-yum -y install docker-ce docker-ce-cli containerd.io
+```bash
+# Install required packages
+dnf -y install dnf-plugins-core
+
+# Add Docker repository
+dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+
+# Install Docker CE
+dnf -y install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+# Start and enable Docker
 systemctl start docker
 systemctl enable docker
+
+# Verify installation
+docker --version
+docker compose version
 ```
 ### Create Docker Admin
 ```
@@ -43,11 +53,20 @@ useradd dadmin
 usermod -aG docker dadmin
 ```
 
-### Install Docker Compose
+### Docker Compose
+Docker Compose is now included as a plugin with the Docker installation above. 
+You can use it with the `docker compose` command (note: no hyphen).
+
+For legacy compatibility, you can still install the standalone version:
 ```bash
+# Optional: Install standalone docker-compose (legacy)
 test -d $HOME/bin || mkdir $HOME/bin
 curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o $HOME/bin/docker-compose
-chmod 700 $HOME/bin/docker-compose
+chmod +x $HOME/bin/docker-compose
+
+# Add to PATH if needed
+echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc
 ```
 
 ### Install helpers
